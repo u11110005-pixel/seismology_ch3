@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第三章 地震學報告 - 互動式學習網</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --bg: #ecf0f1;
+            --text: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 2rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .accordion {
+            background-color: white;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: 0.4s;
+            border-radius: 5px;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .active, .accordion:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        .panel {
+            padding: 0 18px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            border-radius: 0 0 5px 5px;
+            margin-bottom: 10px;
+        }
+        .panel p {
+            margin: 15px 0;
+        }
+        .example {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-left: 4px solid var(--secondary);
+            margin: 10px 0;
+        }
+        svg {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            height: auto;
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌍 第三章 地震學報告 🌍</h1>
+        <p>點擊下方問題，探索地球內部的奧秘！</p>
+    </header>
+
+    <button class="accordion">1. 什麼是 Pg、Pn、PmP 波？</button>
+    <div class="panel">
+        <p>這三者都是 P 波（初等波），但它們走的路徑不同：</p>
+        <ul>
+            <li><strong>Pg 波：</strong> 直接在地殼內部傳遞的波。</li>
+            <li><strong>Pn 波：</strong> 沿著地殼與地函交界（莫氏不連續面，Moho）滑行後再折射回地表的波。因為地函速度較快，它常常是遠處測站第一個接收到的波。</li>
+            <li><strong>PmP 波：</strong> 碰到莫氏不連續面後「反射」回地表的波。</li>
+        </ul>
+        <div class="example"><strong>舉例：</strong> 想像你要從 A 點到 B 點。Pg 是你直接穿過擁擠的小巷；Pn 是你繞道去走高速公路（速度快）再下來；PmP 是你撞到一堵牆後反彈到 B 點。</div>
+        <svg viewBox="0 0 500 200">
+            <rect width="500" height="100" fill="#dcdde1"/>
+            <rect y="100" width="500" height="100" fill="#7f8fa6"/>
+            <text x="10" y="20" font-family="Arial" font-size="14">地表 (測站)</text>
+            <text x="10" y="90" font-family="Arial" font-size="14">地殼 (慢)</text>
+            <text x="10" y="120" font-family="Arial" font-size="14">Moho面</text>
+            <text x="10" y="180" font-family="Arial" font-size="14">地函 (快)</text>
+            <circle cx="50" cy="50" r="5" fill="red"/>
+            <text x="40" y="40" font-family="Arial" font-size="12" fill="red">震源</text>
+            <polygon points="400,10 395,20 405,20" fill="blue"/>
+            <path d="M 50 50 Q 225 10 400 20" fill="none" stroke="green" stroke-width="2" stroke-dasharray="4"/>
+            <text x="200" y="30" fill="green" font-family="Arial">Pg (直達)</text>
+            <path d="M 50 50 L 225 100 L 400 20" fill="none" stroke="orange" stroke-width="2"/>
+            <text x="250" y="80" fill="orange" font-family="Arial">PmP (反射)</text>
+            <path d="M 50 50 L 100 100 L 350 100 L 400 20" fill="none" stroke="purple" stroke-width="2"/>
+            <text x="200" y="115" fill="purple" font-family="Arial">Pn (滑行/折射)</text>
+        </svg>
+    </div>
+
+    <button class="accordion">2. 如何發現 Moho 面（莫氏不連續面）？</button>
+    <div class="panel">
+        <p>1909 年，克羅埃西亞地震學家<strong>莫霍洛維奇</strong> (Mohorovičić) 在觀察一次地震的紀錄時，發現距離震源較遠的測站，竟然接收到<strong>兩組</strong>明顯的 P 波和 S 波。</p>
+        <p>他推斷：地球內部一定存在一個明顯的「分界線」，下層的物質密度更高、波速更快。波先進入下層（走高速公路）再上來，所以比直接走上層（走平面道路）的波還早到達！這個分界線就被命名為 Moho 面，它是地殼與地函的交界。</p>
+    </div>
+
+    <button class="accordion">3. 全球 Moho 面的深度分布為何？</button>
+    <div class="panel">
+        <p>Moho 面的深度不是均勻的，它像是一層起伏不定的皮：</p>
+        <ul>
+            <li><strong>海洋地殼下：</strong> 非常淺，大約只有 5 到 8 公里深。</li>
+            <li><strong>大陸地殼下：</strong> 比較深，平均約 30 到 50 公里。</li>
+            <li><strong>高山帶（如喜馬拉雅山）：</strong> 最深，可以達到 70 公里以上。</li>
+        </ul>
+        <div class="example"><strong>舉例：</strong> 就像冰山一樣，上面露出越高的山，下面就需要越深的地殼「根部」來支撐它（地殼均衡理論）。</div>
+    </div>
+
+    <button class="accordion">4. 什麼是 Ray Parameter（射線參數）？</button>
+    <div class="panel">
+        <p>射線參數 $p$ 是一個在地震波傳遞過程中<strong>保持不變的常數</strong>（只要地球是水平分層或球狀對稱的）。公式為：$p = \frac{\sin i}{v}$（在平面中）或 $p = \frac{r \sin i}{v}$（在球體中，r為半徑，i為入射角，v為波速）。</p>
+        <div class="example"><strong>淺顯理解：</strong> 你可以把它當作這條地震波的「專屬身分證字號」。無論這條波潛入多深、速度變得多快，它的 $p$ 值都不會改變。這讓科學家可以透過 $p$ 值來追蹤波的軌跡。</div>
+    </div>
+
+    <button class="accordion">5. 為什麼遇到「高速帶」，地面會接收到多次到時 (Triplication)？</button>
+    <div class="panel">
+        <p>當地函深處出現速度突然急遽變快的區域（例如地函過渡帶）時，地震波射入這個區域會產生強烈的折射，導致波線「交叉重疊」。</p>
+        <div class="example"><strong>舉例：</strong> 想像一群跑者原本並排跑，突然遇到一段非常滑順的加速帶。原本落後的人因為先踩到加速帶，反而超越了原本領先的人。在終點（測站）的觀察者，會在這個特定距離內，看到從不同路徑抵達的同一個波，產生三次不同的到達時間（Triplication）。</div>
+    </div>
+
+    <button class="accordion">6. 為什麼遇到「低速帶」，地面會收不到波 (Shadow Zone)？</button>
+    <div class="panel">
+        <p>當地層下方出現一層速度突然變慢的區域（例如軟流圈）時，根據司乃耳定律，波會向「下」偏折彎曲，而不是向上折射回地表。</p>
+        <p>這導致地表某個特定的距離範圍內，地震波「跨不過去」，形成一個完全收不到直達波的安靜區域，稱為<strong>陰影區 (Shadow Zone)</strong>。</p>
+        <svg viewBox="0 0 400 200">
+            <path d="M 0 50 Q 200 0 400 50" fill="none" stroke="black"/>
+            <path d="M 0 100 Q 200 50 400 100" fill="none" stroke="gray" stroke-dasharray="4"/>
+            <path d="M 0 130 Q 200 80 400 130" fill="none" stroke="gray" stroke-dasharray="4"/>
+            <text x="160" y="115" font-family="Arial" font-size="12" fill="red">低速帶 (LVZ)</text>
+            <circle cx="20" cy="52" r="5" fill="red"/>
+            <path d="M 20 52 Q 80 80 140 33" fill="none" stroke="blue"/>
+            <path d="M 20 52 Q 100 120 150 140 Q 250 180 380 47" fill="none" stroke="blue"/>
+            <rect x="150" y="10" width="200" height="20" fill="pink" opacity="0.5"/>
+            <text x="210" y="25" font-family="Arial" font-size="12" fill="red">陰影區 (無波到達)</text>
+        </svg>
+    </div>
+
+    <button class="accordion">7. 如何發現核幔邊界 (Core Mantle Boundary)？</button>
+    <div class="panel">
+        <p>1914 年，古騰堡 (Gutenberg) 注意到，在距離震央 103度 到 143度 的環狀地帶，所有測站都接收不到直達的 P 波（這是全球 P波陰影區）。</p>
+        <p>他推論：地球內部深處大約 2900 公里處，必定有一個巨大的「球體」，它的物質狀態讓波速劇減（固態變液態），導致 P 波像透過透鏡一樣被強烈向內折射，從而在地表留下了一大片陰影。這就是<strong>核幔邊界</strong>。</p>
+    </div>
+
+    <button class="accordion">8. 各種體波波相介紹</button>
+    <div class="panel">
+        <p>體波是穿透地球內部的波，主要分為兩大類與它們的反射/折射兄弟：</p>
+        <ul>
+            <li><strong>P 波 (Primary)：</strong> 壓縮波，與聲音傳遞方式相同，速度最快，能穿過固體與液體。</li>
+            <li><strong>S 波 (Secondary)：</strong> 剪力波，像抖動繩子，速度較慢，<strong>無法穿過液體</strong>（外核）。</li>
+            <li><strong>PP / SS 波：</strong> P波或S波打到地表後，再反射回地球內部的波。</li>
+            <li><strong>PcP / ScS 波：</strong> 碰到核幔邊界 (c代表CMB) 向上反射回地表的波。</li>
+        </ul>
+    </div>
+
+    <button class="accordion">9. Core phases（地核波相）介紹</button>
+    <div class="panel">
+        <p>當波穿過地核時，我們會用大寫字母 <strong>K</strong> (外核 P波) 和 <strong>I</strong> (內核 P波) 來標示：</p>
+        <ul>
+            <li><strong>PKP 波：</strong> 穿過地函(P) -> 穿過外核(K) -> 穿過地函(P) 到達地表。</li>
+            <li><strong>PKIKP 波：</strong> 穿過地函(P) -> 外核(K) -> 直穿固體內核(I) -> 外核(K) -> 地函(P)。</li>
+            <li><strong>SKS 波：</strong> 雖然 S波進不了外核，但 S波打到外核邊界可以「轉換」成 P波(K) 穿過外核，到了另一邊再「轉換」回 S波 出來。</li>
+        </ul>
+    </div>
+
+    <button class="accordion">10. 什麼是 Antipodal focusing（對蹠點聚焦）？</button>
+    <div class="panel">
+        <p>地球是個球體，地核就像一個巨大的光學透鏡。當地震波從震央出發，穿越地球後，由於球體的幾何形狀和地核的折射作用，這些能量會在震央的<strong>正對面（對蹠點，距離 180度）</strong>重新匯聚起來。</p>
+        <div class="example"><strong>舉例：</strong> 就像你拿放大鏡在太陽底下聚焦光線，能量會在焦點處急遽增強。在地震的正對面測站，測到的地震波振幅會異常地大。</div>
+    </div>
+
+    <button class="accordion">11. 解釋上部地函結構（低速帶與高速帶）</button>
+    <div class="panel">
+        <ul>
+            <li><strong>岩石圈 (Lithosphere)：</strong> 最外層，堅硬且冷，波速快。</li>
+            <li><strong>低速帶 (LVZ / 軟流圈)：</strong> 約 100-200km 深，這裡的岩石接近熔點，呈現部分熔融（像麥芽糖），導致地震波速明顯下降。</li>
+            <li><strong>過渡帶 (高速帶)：</strong> 約 410km 和 660km 深處，因為壓力極大，礦物結構發生「相變」（原子排列變緊密，像煤炭變成鑽石），導致波速階梯式地大幅跳升。</li>
+        </ul>
+    </div>
+
+    <button class="accordion">12. 什麼是 Anisotropic earth structure（非均向性地球結構）？</button>
+    <div class="panel">
+        <p><strong>非均向性 (Anisotropy)</strong> 指的是：地震波在同一種岩石中，<strong>往不同方向傳遞的速度不一樣</strong>。</p>
+        <div class="example"><strong>舉例：</strong> 想像一塊木頭。順著木紋劈柴很容易（波速快），垂直木紋劈柴很難（波速慢）。地函中的橄欖石晶體因為板塊運動的拉扯，會朝著同一個方向排列，形成地層的「木紋」。</div>
+    </div>
+
+    <button class="accordion">13. 說明剪力波分離 (Shear-wave splitting)</button>
+    <div class="panel">
+        <p>當一個 S波 進入具有「非均向性」的地層時，它會被強制劈裂成兩個互相垂直的 S波：一個順著「木紋」跑得快（快波），一個垂直「木紋」跑得慢（慢波）。</p>
+        <p>測站會先收到快波，稍微等一下才收到慢波。透過計算這兩者的<strong>時間差</strong>和<strong>快波的方向</strong>，我們就能知道地底下岩石的排列方向和變形程度。</p>
+    </div>
+
+    <button class="accordion">14. 為何使用 SKS 波相研究剪力波分離？</button>
+    <div class="panel">
+        <p>這是地震學家的巧思！SKS 波在經過外核時是 P 波 (K)。P 波是沒有偏振方向的壓縮波。當它離開外核重新轉換成 S 波時，它的初始震動方向<strong>絕對是徑向的（已知且單純）</strong>。</p>
+        <div class="example"><strong>為什麼好用？</strong> 因為初始狀態很乾淨！如果這道 S 波抵達地表時，我們觀察到了剪力波分離，我們就能 100% 確定：這絕對是在「接收站下方的地函」發生的非均向性造成的，排除了震源處的干擾。</div>
+    </div>
+
+    <button class="accordion">15. 解釋經典圖 3.6-1 與 3.6-7（走時曲線與三相點/頻散）</button>
+    <div class="panel">
+        <p><em>(註：由於教材版本不同，此為經典地震學中關於射線與波形的標準解析)</em></p>
+        <ul>
+            <li><strong>圖 3.6-1（通常為全球走時曲線 Travel Time Curve）：</strong> 橫軸是距離，縱軸是時間。這張圖就像是地震波的「列車時刻表」，展示了 P, S, PP 等波相隨著距離增加所需的到達時間。曲線的斜率就是射線參數 $p$。</li>
+            <li><strong>圖 3.6-7（通常為 Triplication 三重走時圖或非均向性快慢波圖）：</strong> 如果是探討地函過渡帶，此圖展示了波速突然增加時，走時曲線發生「Z字型」摺疊的現象（也就是前面題目的多次到時）。</li>
+        </ul>
+    </div>
+
+    <button class="accordion">16. 波傳遞時能量如何衰減？</button>
+    <div class="panel">
+        <p>地震波能量隨距離變弱主要有三個原因：</p>
+        <ol>
+            <li><strong>幾何擴散 (Geometrical Spreading)：</strong> 像吹氣球一樣，能量散佈到越來越大的球面上，單位面積的能量就變小了（不損耗總能量，只降低密度）。</li>
+            <li><strong>本質衰減 (Intrinsic Attenuation)：</strong> 岩石互相摩擦產生熱能，把地震波的動能「吃掉」了（能量轉化為熱）。</li>
+            <li><strong>散射 (Scattering)：</strong> 遇到地底下破碎、不均勻的岩塊，波被四處亂反射，無法集中傳遞。</li>
+        </ol>
+    </div>
+
+    <button class="accordion">17. 解釋經典圖 3.7-1（振幅隨距離衰減圖）</button>
+    <div class="panel">
+        <p><strong>振幅-距離關係圖：</strong> 這類圖表展示了地震儀記錄到的震幅如何隨著遠離震央而呈現指數型下降。通常圖中會畫出兩條線：一條是理論上只考慮「幾何擴散」的平緩曲線，另一條是加入「本質衰減（摩擦）」後實際觀測到下降更快的曲線，藉此分離出介質的 Q 值。</p>
+    </div>
+
+    <button class="accordion">18. 解釋經典圖 3.7-5（品質因子 Q 與頻率關係圖）</button>
+    <div class="panel">
+        <p><strong>品質因子 Q (Quality Factor)：</strong> Q 值代表岩石儲存能量的能力。Q 值越大，衰減越小（像敲擊金屬）；Q 值越小，衰減越快（像敲擊黏土）。這張圖通常展示 Q 值是「頻率相依」的，也就是高頻波（短波）比低頻波（長波）更容易被摩擦力消耗掉。</p>
+    </div>
+
+    <button class="accordion">19. 解釋經典圖 3.7-10（尾波 Coda Waves 衰減圖）</button>
+    <div class="panel">
+        <p><strong>尾波 (Coda)：</strong> 在主要 P 波和 S 波過去後，地震圖上還會有一段持續很久、雜亂無章的微弱震動，稱為尾波。這張圖展示尾波的包絡線（Envelope）如何隨時間平滑衰減。尾波衰減率常被用來測量測站當地地殼的「破碎程度」（散射衰減）。</p>
+    </div>
+
+    <button class="accordion">20. 解釋經典圖 3.7-18（全球衰減層析成像 Global Attenuation Tomography）</button>
+    <div class="panel">
+        <p><strong>衰減層析成像 (Q-Tomography)：</strong> 就像給地球做醫學 CT 掃描！但這次看的不是速度，而是「波在哪裡衰減得最嚴重」。圖上通常用紅色代表高衰減區（通常是高溫、有岩漿的洋脊或隱沒帶火山區），藍色代表低衰減區（冰冷、古老的堅硬大陸板塊）。</p>
+    </div>
+
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("accordion");
+    for (var i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
